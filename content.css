@@ -1,0 +1,101 @@
+/* ===== AutoApply Content Styles ===== */
+
+/* Filled field indicator */
+.autoapply-filled {
+    position: relative;
+}
+
+/* Review notification – Enhanced warning banner */
+#autoapply-notification {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 2147483647;
+    max-width: 460px;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border: 2px solid rgba(245, 158, 11, 0.4);
+    border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(245, 158, 11, 0.15);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    opacity: 0;
+    transform: translateX(120%);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: notifBorderPulse 2s ease-in-out infinite;
+}
+
+#autoapply-notification.autoapply-notif-show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+@keyframes notifBorderPulse {
+
+    0%,
+    100% {
+        border-color: rgba(245, 158, 11, 0.4);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 30px rgba(245, 158, 11, 0.15);
+    }
+
+    50% {
+        border-color: rgba(245, 158, 11, 0.7);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(245, 158, 11, 0.25);
+    }
+}
+
+.autoapply-notif-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.autoapply-notif-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.autoapply-notif-text {
+    flex: 1;
+}
+
+.autoapply-notif-text strong {
+    display: block;
+    color: #fbbf24;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+}
+
+.autoapply-notif-warning {
+    color: #fcd34d;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 4px 0;
+    font-weight: 500;
+}
+
+.autoapply-notif-stats {
+    color: #a1a1aa;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.autoapply-notif-close {
+    background: none;
+    border: none;
+    color: #71717a;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+    transition: color 0.2s;
+    flex-shrink: 0;
+}
+
+.autoapply-notif-close:hover {
+    color: #e4e4e7;
+}
