@@ -1,6 +1,11 @@
-# AutoApply – AI Job Form Filler v4.0
+# AutoApply: AI Job Application Form Filler (Chrome Extension)
 
-A production-grade Chrome extension that intelligently auto-fills job application forms using your resume and **any AI model** of your choice.
+<!-- overview -->
+**An open-source Chrome extension (Manifest V3) that fills job application forms from your resume** using Gemini, OpenAI, Claude, Groq, DeepSeek or another supported model. It never submits for you.
+
+<!-- /overview -->
+
+A Chrome extension that intelligently auto-fills job application forms using your resume and **any AI model** of your choice.
 
 ## 🚀 What's New in v4.0
 
@@ -45,7 +50,7 @@ A production-grade Chrome extension that intelligently auto-fills job applicatio
 1. Clone or download this repository
 2. Open Chrome → `chrome://extensions/`
 3. Enable **Developer mode** (toggle in top right)
-4. Click **Load unpacked** → select the `extension/` folder
+4. Click **Load unpacked** → select this repository folder
 5. Click the AutoApply icon in your toolbar
 
 ## Quick Setup (3 steps)
@@ -65,8 +70,8 @@ A production-grade Chrome extension that intelligently auto-fills job applicatio
 ## Architecture
 
 ```
-extension/
-  manifest.json      – Chrome MV3 configuration (8 AI provider permissions)
+AutoJobFormFiller/
+  manifest.json      – Chrome MV3 configuration (10 AI provider permissions)
   popup.html/css/js  – Side panel UI with onboarding, settings, modals
   background.js      – Multi-provider AI router (Gemini, OpenAI, Anthropic, etc.)
   content.js         – Page analysis, field detection, form filling
@@ -91,7 +96,7 @@ See [PRIVACY_POLICY.md](PRIVACY_POLICY.md) for the full privacy policy.
 >
 > Stop filling the same job application forms over and over. AutoApply uses AI to intelligently fill job application forms using your resume — saving hours on every application.
 >
-> ✅ Supports 8 AI providers: Google Gemini, OpenAI (GPT-4o), Anthropic (Claude), xAI (Grok), Groq, Mistral, DeepSeek, and Cohere
+> ✅ Supports 10 AI providers: Google Gemini, OpenAI, Anthropic (Claude), xAI (Grok), Groq, Mistral, DeepSeek, Cohere, OpenRouter, and Together AI
 > ✅ Works on any job site: Greenhouse, Lever, Workday, Ashby, BambooHR, Google Forms, and custom portals
 > ✅ Smart field detection: handles dropdowns, radio buttons, checkboxes, iframes, and dynamic forms
 > ✅ Privacy first: your data stays on your device. No tracking, no analytics, no server-side storage.
@@ -108,3 +113,23 @@ See [PRIVACY_POLICY.md](PRIVACY_POLICY.md) for the full privacy policy.
 | Fields not being filled | Some heavily custom UIs may need manual input. Check the console for errors. |
 | API error | Verify your API key is valid and has credits/quota remaining. |
 | Slow responses | Response time depends on the AI provider and model. Smaller models are faster. |
+
+## FAQ
+
+### Which AI providers are supported?
+
+Gemini, OpenAI, Anthropic, xAI, Groq, Mistral, DeepSeek, Cohere, OpenRouter and Together AI.
+
+### Where does my resume go?
+
+It is stored in Chrome local storage and sent directly to the AI provider you select.
+
+### Does it submit applications?
+
+No. You review and submit every form.
+
+## Author
+
+Built by **[Rugved Rajesh Chandekar](https://rugved.me/)** ([@Rugvedrc](https://github.com/Rugvedrc)), AI/ML and backend engineer in Bengaluru, India.
+
+[Website](https://rugved.me/) · [LinkedIn](https://linkedin.com/in/rugvedchandekar) · [Google Scholar](https://scholar.google.co.in/citations?user=ujRXbHoAAAAJ&hl=en) · [ORCID](https://orcid.org/0009-0009-4584-0541)
